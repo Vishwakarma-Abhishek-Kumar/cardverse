@@ -1,0 +1,263 @@
+@import 'tailwindcss';
+
+/*
+ * "The Deck": ink-black stage, warm paper type, one hot vermilion accent.
+ * Older token names are kept so components map cleanly:
+ * night = page, ink = text, gold = vermilion accent, panel/panel-2 = raised surfaces.
+ */
+@theme {
+  --color-night: #0b0a0d;
+  --color-ink: #f2ede4;
+  --color-muted: #a8a196;
+  --color-gold: #ff4a1c;
+  --color-gold-bright: #ff7a52;
+  --color-hot: #ff4a1c;
+  --color-paper: #f2ede4;
+  --color-panel: #131116;
+  --color-panel-2: #1a171d;
+  --color-line: rgba(242, 237, 228, 0.12);
+  --color-felt: #173a30;
+  --color-ruby: #ff6b78;
+  --color-jade: #5fd39a;
+  --font-display: 'Bricolage Grotesque Variable', 'Mukta', system-ui, sans-serif;
+  --font-sans: 'Bricolage Grotesque Variable', 'Mukta', system-ui, sans-serif;
+}
+
+/* Hindi: Mukta first, with room for matras. */
+html[lang='hi'] {
+  --font-display: 'Mukta', 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Mukta', 'Bricolage Grotesque Variable', system-ui, sans-serif;
+}
+html[lang='hi'] body {
+  line-height: 1.65;
+}
+.font-display {
+  letter-spacing: -0.025em;
+}
+html[lang='hi'] .font-display {
+  letter-spacing: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(255, 74, 28, 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-hot);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.btn-gold {
+  background: var(--color-hot);
+  color: #0b0a0d;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+.btn-gold:hover {
+  background: #ff6236;
+  box-shadow: 0 10px 40px -10px rgba(255, 74, 28, 0.7);
+}
+.btn-gold:active {
+  transform: scale(0.97);
+}
+
+/* Index rows stretch their name to full width on hover. */
+.group:hover [data-stretch],
+.group:focus-visible [data-stretch] {
+  font-stretch: 100% !important;
+}
+
+/* Endless ticker of game names. */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: cv-marquee 38s linear infinite;
+}
+@keyframes cv-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- 3D overlay labels (rendered via drei <Html>) ---------- */
+.cv-label {
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  backdrop-filter: blur(8px);
+  transform: translateY(-6px);
+  animation: cv-pop 0.35s ease-out both;
+}
+.cv-label-gold {
+  background: rgba(255, 74, 28, 0.92);
+  border-color: #ff7a52;
+  color: #0b0a0d;
+}
+.cv-label-green {
+  background: rgba(10, 40, 26, 0.88);
+  border-color: #5fd39a;
+  color: #b8f3d4;
+}
+.cv-label-red {
+  background: rgba(60, 8, 14, 0.9);
+  border-color: #ff6b78;
+  color: #ffc9ce;
+}
+.cv-label-neutral {
+  background: rgba(11, 10, 13, 0.85);
+  border-color: rgba(242, 237, 228, 0.3);
+  color: #f2ede4;
+}
+
+.cv-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-sans);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.cv-seat-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f2ede4;
+  padding: 2px 11px;
+  border-radius: 999px;
+  background: rgba(11, 10, 13, 0.82);
+  border: 1px solid rgba(242, 237, 228, 0.22);
+  backdrop-filter: blur(8px);
+}
+.cv-seat-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f2ede4;
+  color: #0b0a0d;
+}
+.cv-seat-info {
+  font-size: 11px;
+  color: #d6d0c5;
+  text-shadow: 0 1px 3px #000;
+}
+.cv-seat-turn .cv-seat-name {
+  background: #ff4a1c;
+  border-color: #ff7a52;
+  color: #0b0a0d;
+  box-shadow: 0 0 22px rgba(255, 74, 28, 0.55);
+}
+.cv-seat-safe .cv-seat-badge {
+  background: #5fd39a;
+  color: #06170e;
+}
+.cv-seat-loser .cv-seat-badge {
+  background: #ff4a1c;
+  color: #0b0a0d;
+  animation: cv-pulse 1s ease-in-out infinite;
+}
+
+@keyframes cv-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.9);
+  }
+}
+@keyframes cv-pulse {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The in-app reduced-motion switch works even when the OS setting is off. */
+html.cv-reduced *,
+html.cv-reduced *::before,
+html.cv-reduced *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 237, 228, 0.25) transparent;
+}
+
+/* Opening screen: festive backdrop */
+.cv-spin-slow {
+  transform-origin: 0 0;
+  animation: cv-spin 140s linear infinite;
+}
+@keyframes cv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.cv-spark {
+  opacity: 0;
+  animation: cv-rise 11s ease-in infinite;
+}
+@keyframes cv-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(18px, -70vh);
+    opacity: 0;
+  }
+}
+.cv-hero-in {
+  animation: cv-hero-in 1s 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cv-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-spin-slow,
+  .cv-spark,
+  .cv-hero-in {
+    animation: none;
+  }
+}
+html.cv-reduced .cv-spark {
+  display: none;
+}
